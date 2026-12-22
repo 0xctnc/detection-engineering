@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T15:11:47.552Z",
+  "Computer": "win-ws-07.example.com",
+  "User": "EXAMPLE\\ops-admin",
+  "Image": "C:\\Windows\\System32\\schtasks.exe",
+  "OriginalFileName": "schtasks.exe",
+  "CommandLine": "schtasks.exe /Create /TN VendorUpdate /TR \"C:\\Program Files\\Vendor\\update.exe\" /SC DAILY /ST 03:00 /RU alice /F",
+  "ParentImage": "C:\\Program Files\\Vendor\\setup.exe",
+  "ParentCommandLine": "\"C:\\Program Files\\Vendor\\setup.exe\" /install",
+  "CurrentDirectory": "C:\\Program Files\\Vendor\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x3e7a19"
+}

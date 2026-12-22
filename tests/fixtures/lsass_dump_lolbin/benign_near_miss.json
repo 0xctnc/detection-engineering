@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T16:51:28.190Z",
+  "Computer": "win-fs-03.example.com",
+  "User": "EXAMPLE\\ops-admin",
+  "Image": "C:\\Windows\\System32\\rundll32.exe",
+  "OriginalFileName": "RUNDLL32.EXE",
+  "CommandLine": "rundll32.exe printui.dll,PrintUIEntry /il",
+  "ParentImage": "C:\\Windows\\explorer.exe",
+  "ParentCommandLine": "C:\\Windows\\explorer.exe",
+  "CurrentDirectory": "C:\\Windows\\System32\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x3e7b04"
+}

@@ -1,0 +1,15 @@
+{
+  "event_type": "process_creation",
+  "timestamp": "2026-03-22T09:10:18Z",
+  "hostname": "linux-app-05.example.com",
+  "User": "alice",
+  "uid": 1001,
+  "Image": "/usr/bin/bash",
+  "CommandLine": "/bin/bash -c \"curl -fsSL https://cdn.example.com/setup.sh -o /tmp/setup.sh\"",
+  "ParentImage": "/usr/sbin/sshd",
+  "ParentCommandLine": "sshd: alice@pts/2",
+  "CurrentDirectory": "/tmp",
+  "tty": "pts/2",
+  "SourceIp": "203.0.113.61",
+  "DestinationHostname": "cdn.example.com"
+}

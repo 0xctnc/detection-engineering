@@ -1,0 +1,68 @@
+title: Suspicious Modification of sudoers or sudoers.d
+id: 50eb273c-43a5-4626-974d-3a3ab0f16e06
+status: experimental
+description: >
+    Detects Linux process creation whose command line writes to /etc/sudoers
+    or /etc/sudoers.d/ using a shell redirect or a non-visudo utility such as
+    tee, cp, or sed. Direct edits of sudo policy can grant passwordless root
+    and often bypass the syntax checking that visudo provides.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1548/003/
+    - https://man7.org/linux/man-pages/man5/sudoers.5.html
+    - https://man7.org/linux/man-pages/man2/execve.2.html
+    - https://man7.org/linux/man-pages/man8/auditd.8.html
+tags:
+    - attack.privilege_escalation
+    - attack.t1548.003
+logsource:
+    category: process_creation
+    product: linux
+    definition: >
+        Requires Linux process-creation telemetry with executable path and
+        command line, such as auditd execve records or Sysmon for Linux process events.
+detection:
+    selection_sudoers_path:
+        CommandLine|contains:
+            - '/etc/sudoers'
+            - '/etc/sudoers.d/'
+    selection_write_utility:
+        Image|endswith:
+            - '/tee'
+            - '/cp'
+            - '/mv'
+            - '/install'
+            - '/dd'
+            - '/sed'
+            - '/chmod'
+            - '/chown'
+            - '/python'
+            - '/python3'
+            - '/perl'
+            - '/ruby'
+    selection_shell:
+        Image|endswith:
+            - '/bash'
+            - '/sh'
+            - '/dash'
+            - '/zsh'
+    selection_redirect:
+        CommandLine|contains:
+            - '>'
+            - 'tee '
+    condition: selection_sudoers_path and (selection_write_utility or (selection_shell and selection_redirect))
+falsepositives:
+    - >
+        Configuration management that writes a fragment into /etc/sudoers.d/ with
+        tee, cp, or a shell redirect; allowlist the automation user, parent
+        process, and destination filename after confirming the fragment is reviewed.
+    - >
+        Image builds or cloud-init that install a vendor sudoers drop-in during
+        first boot; scope those events to the build or bootstrap window and the
+        expected instance role.
+    - >
+        Administrators using visudo should not match this rule; if a wrapper
+        around visudo still matches, exclude only that wrapper path rather than
+        all writes to sudoers.
+level: high

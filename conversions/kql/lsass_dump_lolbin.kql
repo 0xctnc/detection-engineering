@@ -1,0 +1,1 @@
+(Image endswith "\\rundll32.exe" and (CommandLine contains "comsvcs" and CommandLine contains "MiniDump")) or ((Image endswith "\\procdump.exe" or Image endswith "\\procdump64.exe") and CommandLine contains "lsass")

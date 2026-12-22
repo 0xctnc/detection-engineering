@@ -1,6 +1,6 @@
 # detection-engineering
 
-Public detection-engineering library with high-signal Sigma rules for cloud identity and AWS control-plane activity, synthetic fixtures, KQL/SPL conversions, and ATT&CK coverage.
+Public detection-engineering library with high-signal Sigma rules for cloud identity, AWS control-plane activity, and Windows and Linux endpoint telemetry, synthetic fixtures, KQL/SPL conversions, and ATT&CK coverage.
 
 ## Layout
 
@@ -44,8 +44,13 @@ python scripts/generate_coverage.py
 | `rules/cloud/entra_id/entra_high_priv_oauth_consent.yml` | credential_access | t1528 |
 | `rules/cloud/entra_id/entra_oauth_app_credential_added.yml` | persistence | t1098.001 |
 | `rules/cloud/entra_id/entra_password_spray_legacy_auth.yml` | credential_access, initial_access | t1078.004, t1110.003 |
+| `rules/linux/process_creation/linux_curl_wget_pipe_shell.yml` | execution | t1059.004 |
+| `rules/linux/process_creation/linux_sudoers_modification.yml` | privilege_escalation | t1548.003 |
+| `rules/windows/process_creation/lsass_dump_lolbin.yml` | credential_access | t1003.001 |
+| `rules/windows/process_creation/powershell_encoded_command_download_cradle.yml` | execution | t1059.001 |
+| `rules/windows/process_creation/schtasks_suspicious_task_creation.yml` | persistence | t1053.005 |
 
-5 public rules; 5 techniques; 4 tactics.
+10 public rules; 10 techniques; 6 tactics.
 <!-- ATT&CK-COVERAGE:END -->
 
 ## Notes

@@ -1,0 +1,15 @@
+{
+  "event_type": "process_creation",
+  "timestamp": "2026-03-22T08:21:03Z",
+  "hostname": "linux-jump-02.example.com",
+  "User": "ops-admin",
+  "uid": 1000,
+  "Image": "/usr/sbin/visudo",
+  "CommandLine": "/usr/sbin/visudo -f /etc/sudoers.d/ops-admin",
+  "ParentImage": "/usr/bin/sudo",
+  "ParentCommandLine": "sudo visudo -f /etc/sudoers.d/ops-admin",
+  "CurrentDirectory": "/home/ops-admin",
+  "tty": "pts/1",
+  "SourceIp": "198.51.100.18",
+  "session": 1849
+}

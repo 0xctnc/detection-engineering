@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T16:44:02.773Z",
+  "Computer": "win-fs-03.example.com",
+  "User": "EXAMPLE\\ops-admin",
+  "Image": "C:\\Windows\\System32\\rundll32.exe",
+  "OriginalFileName": "RUNDLL32.EXE",
+  "CommandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\Windows\\Temp\\debug.dmp full",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c dump.bat",
+  "CurrentDirectory": "C:\\Windows\\Temp\\",
+  "IntegrityLevel": "System",
+  "LogonId": "0x3e7"
+}

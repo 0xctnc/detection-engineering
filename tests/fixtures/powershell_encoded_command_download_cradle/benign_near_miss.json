@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T14:16:09.441Z",
+  "Computer": "win-ws-07.example.com",
+  "User": "EXAMPLE\\alice",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "OriginalFileName": "PowerShell.EXE",
+  "CommandLine": "powershell.exe -NoProfile -Command \"Invoke-WebRequest -Uri https://cdn.example.com/health.json -OutFile C:\\Temp\\health.json\"",
+  "ParentImage": "C:\\Windows\\explorer.exe",
+  "ParentCommandLine": "C:\\Windows\\explorer.exe",
+  "CurrentDirectory": "C:\\Users\\alice\\",
+  "SourceIp": "192.0.2.44",
+  "DestinationHostname": "cdn.example.com"
+}

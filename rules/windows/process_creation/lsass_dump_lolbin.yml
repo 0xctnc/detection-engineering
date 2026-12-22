@@ -1,0 +1,55 @@
+title: LSASS Memory Dump via comsvcs MiniDump or ProcDump
+id: e7e3fa67-570f-4497-8070-52785d27fc01
+status: experimental
+description: >
+    Detects living-off-the-land LSASS memory dumping through rundll32.exe
+    loading comsvcs.dll MiniDump, or through ProcDump targeting lsass. The
+    comsvcs MiniDump export writes a process dump by PID, so the command
+    line often omits the lsass image name; pairing rundll32, comsvcs, and
+    MiniDump is the reliable process-creation signal.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/procdump
+    - https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.credential_access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_comsvcs:
+        Image|endswith: '\rundll32.exe'
+        CommandLine|contains|all:
+            - 'comsvcs'
+            - 'MiniDump'
+    selection_procdump:
+        Image|endswith:
+            - '\procdump.exe'
+            - '\procdump64.exe'
+        CommandLine|contains:
+            - 'lsass'
+    condition: selection_comsvcs or selection_procdump
+falsepositives:
+    - >
+        Incident responders or support engineers using ProcDump to capture lsass
+        during a documented crash investigation; require a change ticket, known
+        jump host, and a dedicated dump share before excluding the activity.
+    - >
+        Rare vendor diagnostics that invoke comsvcs MiniDump against a non-LSASS
+        process; still review the target PID and output path, and suppress only
+        the specific signed parent after confirming the dump is not written under
+        Temp or Public.
+    - >
+        Lab or malware-analysis hosts that intentionally dump LSASS; isolate
+        those assets in a separate detection scope instead of weakening the rule
+        for production workstations and servers.
+level: critical

@@ -1,0 +1,63 @@
+title: Suspicious Scheduled Task Creation via schtasks.exe
+id: 96f74607-f7da-4b17-acaf-7913f98d3a4a
+status: experimental
+description: >
+    Detects schtasks.exe creating a scheduled task whose action launches a
+    script interpreter or LOLBin, or whose action path sits in a user-writable
+    directory such as Public, Temp, or AppData. Those combinations are a
+    common persistence pattern and are uncommon for packaged software that
+    registers tasks against Program Files binaries.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_schtasks:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|windash: '/create'
+    selection_interpreter:
+        CommandLine|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'cmd /c'
+            - 'mshta'
+            - 'rundll32'
+            - 'wscript'
+            - 'cscript'
+            - 'regsvr32'
+    selection_user_writable:
+        CommandLine|contains:
+            - '\Users\Public\'
+            - '\AppData\'
+            - '\Windows\Temp\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: selection_schtasks and (selection_interpreter or selection_user_writable)
+falsepositives:
+    - >
+        Enterprise software that registers a logon task to run a helper from
+        ProgramData or a vendor Temp unpack path; confirm the task action is
+        signed, created by the installer parent, and expected on that host role.
+    - >
+        Administrators creating break-glass or maintenance tasks that invoke
+        powershell.exe from an approved script share; tune by parent process,
+        creating user, and task name rather than suppressing all schtasks /Create
+        activity.
+    - >
+        Endpoint management agents that wrap cmd.exe or powershell.exe as the
+        task action while pointing at a signed script under Program Files;
+        allowlist the agent binary and the specific task name after review.
+level: high
