@@ -1,0 +1,47 @@
+title: AWS CloudTrail Logging Tampering
+id: e8a3c7d1-5f24-4b90-8e6a-3d1c9f0b7e52
+status: experimental
+description: >
+    Detects successful CloudTrail StopLogging or DeleteTrail calls, and
+    UpdateTrail changes that weaken logging by disabling multi-Region coverage,
+    global service events, or log file validation. These actions reduce audit
+    visibility before or during follow-on activity.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1562/008/
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DeleteTrail.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_UpdateTrail.html
+tags:
+    - attack.defense_evasion
+    - attack.t1562.008
+logsource:
+    product: aws
+    service: cloudtrail
+    definition: Requires AWS CloudTrail management events for CloudTrail configuration APIs.
+detection:
+    selection_stop_delete:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - StopLogging
+            - DeleteTrail
+    selection_update_multiregion:
+        eventSource: cloudtrail.amazonaws.com
+        eventName: UpdateTrail
+        requestParameters.isMultiRegionTrail: false
+    selection_update_validation:
+        eventSource: cloudtrail.amazonaws.com
+        eventName: UpdateTrail
+        requestParameters.enableLogFileValidation: false
+    selection_update_global:
+        eventSource: cloudtrail.amazonaws.com
+        eventName: UpdateTrail
+        requestParameters.includeGlobalServiceEvents: false
+    filter_failed:
+        errorCode|exists: true
+    condition: (selection_stop_delete or 1 of selection_update_*) and not filter_failed
+falsepositives:
+    - Planned trail redesign that temporarily converts a multi-Region trail
+    - Lab accounts that never enabled log file validation
+level: high

@@ -1,0 +1,45 @@
+title: Entra ID High-Privilege OAuth Application Consent
+id: b7d2c4e8-1a39-4f6b-8e50-2c9d7a1f4b63
+status: experimental
+description: >
+    Detects successful Microsoft Entra ID consent or permission-grant activity
+    that includes high-privilege delegated scopes or application roles such as
+    Directory.ReadWrite.All or Mail.ReadWrite. These grants can mint long-lived
+    application access without the user password.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1528/
+    - https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs
+    - https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications
+    - https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants
+tags:
+    - attack.credential_access
+    - attack.t1528
+logsource:
+    product: azure
+    service: auditlogs
+    definition: Requires Microsoft Entra ID audit logs that record consent and permission grant operations.
+detection:
+    selection:
+        OperationName:
+            - 'Consent to application'
+            - 'Add delegated permission grant'
+            - 'Add app role assignment to service principal'
+        Result: success
+    high_priv:
+        TargetResources|contains:
+            - 'Directory.ReadWrite.All'
+            - 'RoleManagement.ReadWrite.Directory'
+            - 'Application.ReadWrite.All'
+            - 'AppRoleAssignment.ReadWrite.All'
+            - 'User.ReadWrite.All'
+            - 'Mail.ReadWrite'
+            - 'Mail.Send'
+            - 'Files.ReadWrite.All'
+            - 'full_access_as_app'
+    condition: selection and high_priv
+falsepositives:
+    - Administrator consent for a sanctioned line-of-business application
+    - Documented permission updates during application deployment
+level: high

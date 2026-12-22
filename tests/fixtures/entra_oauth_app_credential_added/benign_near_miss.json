@@ -1,0 +1,25 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0011",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0012",
+  "activityDateTime": "2026-03-15T14:25:11Z",
+  "operationName": "Update application",
+  "OperationName": "Update application",
+  "category": "ApplicationManagement",
+  "loggedByService": "Core Directory",
+  "result": "success",
+  "Result": "success",
+  "initiatedBy": {
+    "user": {
+      "displayName": "ops-admin",
+      "userPrincipalName": "ops-admin",
+      "ipAddress": "198.51.100.24"
+    }
+  },
+  "targetResources": [
+    {
+      "displayName": "alice-svc",
+      "type": "Application",
+      "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0013"
+    }
+  ]
+}

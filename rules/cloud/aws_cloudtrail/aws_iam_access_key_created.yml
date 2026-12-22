@@ -1,0 +1,41 @@
+title: AWS IAM Access Key Created for Another User or Unexpected Principal
+id: d4f0b8c2-6e15-4a79-b3d8-1c7e9a2f5b06
+status: experimental
+description: >
+    Detects successful AWS IAM CreateAccessKey activity when a target user name
+    is supplied or when the caller is an unexpected principal such as Root or
+    an assumed role. Creating a long-term key for another identity is a common
+    persistence and privilege path.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1098/001/
+    - https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+tags:
+    - attack.persistence
+    - attack.t1098.001
+logsource:
+    product: aws
+    service: cloudtrail
+    definition: Requires AWS CloudTrail management events for IAM API activity.
+detection:
+    selection_named_target:
+        eventSource: iam.amazonaws.com
+        eventName: CreateAccessKey
+        requestParameters.userName|exists: true
+    selection_unexpected_principal:
+        eventSource: iam.amazonaws.com
+        eventName: CreateAccessKey
+        userIdentity.type:
+            - Root
+            - AssumedRole
+            - AWSAccount
+            - FederatedUser
+    filter_failed:
+        errorCode|exists: true
+    condition: 1 of selection_* and not filter_failed
+falsepositives:
+    - IAM administrators creating keys for a user during approved onboarding
+    - Break-glass Root activity that is already monitored by a separate process
+level: high

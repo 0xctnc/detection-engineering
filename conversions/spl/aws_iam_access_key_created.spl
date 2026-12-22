@@ -1,0 +1,1 @@
+(eventSource="iam.amazonaws.com" eventName="CreateAccessKey" requestParameters.userName=*) OR (eventSource="iam.amazonaws.com" eventName="CreateAccessKey" userIdentity.type IN ("Root", "AssumedRole", "AWSAccount", "FederatedUser")) NOT errorCode=*

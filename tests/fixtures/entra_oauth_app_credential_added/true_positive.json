@@ -1,0 +1,25 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0001",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0002",
+  "activityDateTime": "2026-03-15T14:22:01Z",
+  "operationName": "Add service principal credentials",
+  "OperationName": "Add service principal credentials",
+  "category": "ApplicationManagement",
+  "loggedByService": "Core Directory",
+  "result": "success",
+  "Result": "success",
+  "initiatedBy": {
+    "user": {
+      "displayName": "ops-admin",
+      "userPrincipalName": "ops-admin",
+      "ipAddress": "198.51.100.24"
+    }
+  },
+  "targetResources": [
+    {
+      "displayName": "alice-svc",
+      "type": "ServicePrincipal",
+      "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0003"
+    }
+  ]
+}

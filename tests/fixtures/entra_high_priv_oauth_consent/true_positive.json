@@ -1,0 +1,28 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0102",
+  "activityDateTime": "2026-03-16T09:11:44Z",
+  "OperationName": "Consent to application",
+  "category": "ApplicationManagement",
+  "loggedByService": "Core Directory",
+  "Result": "success",
+  "initiatedBy": {
+    "user": {
+      "displayName": "ops-admin",
+      "userPrincipalName": "ops-admin",
+      "ipAddress": "203.0.113.18"
+    }
+  },
+  "TargetResources": [
+    {
+      "displayName": "alice-svc",
+      "type": "ServicePrincipal",
+      "modifiedProperties": [
+        {
+          "displayName": "ConsentAction.Permissions",
+          "newValue": "Directory.ReadWrite.All Mail.ReadWrite"
+        }
+      ]
+    }
+  ]
+}
