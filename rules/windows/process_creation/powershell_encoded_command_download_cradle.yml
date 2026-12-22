@@ -1,0 +1,71 @@
+title: PowerShell Encoded Command or Download Cradle Execution
+id: 52df04e7-b220-40d2-9e4a-a2d67b41affd
+status: experimental
+description: >
+    Detects Windows PowerShell or PowerShell 7 process creation that uses an
+    encoded command switch, or that combines a remote download primitive with
+    in-memory execution. EncodedCommand and download cradles are common ways
+    to stage payloads while hiding the clear-text script from casual review
+    of process command lines.
+author: 0xctnc
+date: 2026-12-22
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_powershell:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_encoded:
+        CommandLine|contains:
+            - ' -EncodedCommand'
+            - ' -EncodedArguments'
+            - ' -enc '
+            - ' -enc:'
+    selection_download:
+        CommandLine|contains:
+            - 'DownloadString'
+            - 'DownloadFile'
+            - 'DownloadData'
+            - 'Net.WebClient'
+            - 'Invoke-WebRequest'
+            - 'Invoke-RestMethod'
+            - 'Start-BitsTransfer'
+            - 'iwr '
+            - 'irm '
+    selection_execute:
+        CommandLine|contains:
+            - 'Invoke-Expression'
+            - 'IEX '
+            - 'IEX('
+            - '| IEX'
+            - '|IEX'
+            - 'iex('
+    condition: selection_powershell and (selection_encoded or (selection_download and selection_execute))
+falsepositives:
+    - >
+        Software deployment tools such as SCCM, Intune, or vendor installers that
+        launch powershell.exe with -EncodedCommand to preserve quoting; baseline
+        the parent process, signer, and destination host before suppressing.
+    - >
+        Internal automation that downloads a signed script from an approved HTTPS
+        endpoint and pipes it to Invoke-Expression during a documented change
+        window; allowlist the parent, script URI host, and service account rather
+        than the download cmdlet alone.
+    - >
+        Help-desk or imaging workflows that use -EncodedCommand for one-time
+        bootstrap scripts; require those jobs to run from a known management host
+        and exclude only that parent-child pair.
+level: high

@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T15:02:11.008Z",
+  "Computer": "win-ws-07.example.com",
+  "User": "EXAMPLE\\alice",
+  "Image": "C:\\Windows\\System32\\schtasks.exe",
+  "OriginalFileName": "schtasks.exe",
+  "CommandLine": "schtasks.exe /Create /TN Updater /TR \"powershell.exe -NoProfile -File C:\\Users\\Public\\update.ps1\" /SC ONLOGON /RU SYSTEM /F",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c persist.bat",
+  "CurrentDirectory": "C:\\Users\\Public\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x3e7a12"
+}

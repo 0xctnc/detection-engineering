@@ -1,0 +1,1 @@
+(Image="*\\rundll32.exe" CommandLine="*comsvcs*" CommandLine="*MiniDump*") OR (Image IN ("*\\procdump.exe", "*\\procdump64.exe") CommandLine="*lsass*")

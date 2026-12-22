@@ -1,0 +1,1 @@
+CommandLine IN ("*/etc/sudoers*", "*/etc/sudoers.d/*") Image IN ("*/tee", "*/cp", "*/mv", "*/install", "*/dd", "*/sed", "*/chmod", "*/chown", "*/python", "*/python3", "*/perl", "*/ruby") OR (Image IN ("*/bash", "*/sh", "*/dash", "*/zsh") CommandLine IN ("*>*", "*tee *"))

@@ -1,16 +1,23 @@
 {
-  "rule_count": 5,
+  "rule_count": 10,
   "tactics": {
-    "credential_access": 2,
+    "credential_access": 3,
     "defense_evasion": 1,
+    "execution": 2,
     "initial_access": 1,
-    "persistence": 2
+    "persistence": 3,
+    "privilege_escalation": 1
   },
   "techniques": {
+    "t1003.001": 1,
+    "t1053.005": 1,
+    "t1059.001": 1,
+    "t1059.004": 1,
     "t1078.004": 1,
     "t1098.001": 2,
     "t1110.003": 1,
     "t1528": 1,
+    "t1548.003": 1,
     "t1562.008": 1
   },
   "rules": [
@@ -69,6 +76,61 @@
       "techniques": [
         "t1078.004",
         "t1110.003"
+      ]
+    },
+    {
+      "id": "852a2ffd-fcd5-4d01-a9be-3b63687249ed",
+      "title": "curl or wget Download Piped to a Unix Shell",
+      "path": "rules/linux/process_creation/linux_curl_wget_pipe_shell.yml",
+      "tactics": [
+        "execution"
+      ],
+      "techniques": [
+        "t1059.004"
+      ]
+    },
+    {
+      "id": "50eb273c-43a5-4626-974d-3a3ab0f16e06",
+      "title": "Suspicious Modification of sudoers or sudoers.d",
+      "path": "rules/linux/process_creation/linux_sudoers_modification.yml",
+      "tactics": [
+        "privilege_escalation"
+      ],
+      "techniques": [
+        "t1548.003"
+      ]
+    },
+    {
+      "id": "e7e3fa67-570f-4497-8070-52785d27fc01",
+      "title": "LSASS Memory Dump via comsvcs MiniDump or ProcDump",
+      "path": "rules/windows/process_creation/lsass_dump_lolbin.yml",
+      "tactics": [
+        "credential_access"
+      ],
+      "techniques": [
+        "t1003.001"
+      ]
+    },
+    {
+      "id": "52df04e7-b220-40d2-9e4a-a2d67b41affd",
+      "title": "PowerShell Encoded Command or Download Cradle Execution",
+      "path": "rules/windows/process_creation/powershell_encoded_command_download_cradle.yml",
+      "tactics": [
+        "execution"
+      ],
+      "techniques": [
+        "t1059.001"
+      ]
+    },
+    {
+      "id": "96f74607-f7da-4b17-acaf-7913f98d3a4a",
+      "title": "Suspicious Scheduled Task Creation via schtasks.exe",
+      "path": "rules/windows/process_creation/schtasks_suspicious_task_creation.yml",
+      "tactics": [
+        "persistence"
+      ],
+      "techniques": [
+        "t1053.005"
       ]
     }
   ]

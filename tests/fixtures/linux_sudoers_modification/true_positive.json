@@ -1,0 +1,15 @@
+{
+  "event_type": "process_creation",
+  "timestamp": "2026-03-22T08:14:55Z",
+  "hostname": "linux-jump-02.example.com",
+  "User": "alice",
+  "uid": 1001,
+  "Image": "/usr/bin/bash",
+  "CommandLine": "/bin/bash -c \"echo 'alice ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers.d/alice-extra\"",
+  "ParentImage": "/usr/sbin/sshd",
+  "ParentCommandLine": "sshd: alice@pts/0",
+  "CurrentDirectory": "/home/alice",
+  "tty": "pts/0",
+  "SourceIp": "198.51.100.27",
+  "session": 1842
+}

