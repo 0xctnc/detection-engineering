@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where ((eventSource =~ "iam.amazonaws.com" and eventName =~ "CreateAccessKey" and isnotempty('requestParameters.userName')) or (eventSource =~ "iam.amazonaws.com" and eventName =~ "CreateAccessKey" and ('userIdentity.type' in~ ("Root", "AssumedRole", "AWSAccount", "FederatedUser")))) and (not(isnotempty(errorCode)))

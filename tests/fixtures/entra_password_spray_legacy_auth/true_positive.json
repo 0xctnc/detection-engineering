@@ -1,0 +1,17 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0201",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0202",
+  "createdDateTime": "2026-03-17T02:14:09Z",
+  "userPrincipalName": "alice-svc",
+  "UserPrincipalName": "alice-svc",
+  "appDisplayName": "Office 365 Exchange Online",
+  "ipAddress": "198.51.100.77",
+  "IPAddress": "198.51.100.77",
+  "clientAppUsed": "IMAP",
+  "ClientAppUsed": "IMAP",
+  "resultType": "50126",
+  "ResultType": "50126",
+  "resultDescription": "Invalid username or password.",
+  "conditionalAccessStatus": "notApplied",
+  "isInteractive": false
+}

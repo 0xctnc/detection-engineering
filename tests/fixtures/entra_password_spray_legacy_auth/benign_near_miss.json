@@ -1,0 +1,17 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0211",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0212",
+  "createdDateTime": "2026-03-17T08:01:33Z",
+  "userPrincipalName": "alice-svc",
+  "UserPrincipalName": "alice-svc",
+  "appDisplayName": "Office 365 Exchange Online",
+  "ipAddress": "203.0.113.41",
+  "IPAddress": "203.0.113.41",
+  "clientAppUsed": "Browser",
+  "ClientAppUsed": "Browser",
+  "resultType": "50074",
+  "ResultType": "50074",
+  "resultDescription": "Strong authentication is required.",
+  "conditionalAccessStatus": "success",
+  "isInteractive": true
+}

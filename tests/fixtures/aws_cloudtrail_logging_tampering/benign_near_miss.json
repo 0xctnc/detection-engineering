@@ -1,0 +1,22 @@
+{
+  "eventVersion": "1.09",
+  "eventTime": "2026-03-19T03:12:44Z",
+  "eventSource": "cloudtrail.amazonaws.com",
+  "eventName": "StartLogging",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "203.0.113.12",
+  "userAgent": "aws-cli/2.15.30",
+  "userIdentity": {
+    "type": "IAMUser",
+    "userName": "ops-admin",
+    "accountId": "123456789012",
+    "arn": "arn:aws:iam::123456789012:user/ops-admin"
+  },
+  "requestParameters": {
+    "name": "org-management-trail"
+  },
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "recipientAccountId": "123456789012"
+}

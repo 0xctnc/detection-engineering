@@ -1,0 +1,28 @@
+{
+  "id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0111",
+  "correlationId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0112",
+  "activityDateTime": "2026-03-16T09:18:02Z",
+  "OperationName": "Consent to application",
+  "category": "ApplicationManagement",
+  "loggedByService": "Core Directory",
+  "Result": "success",
+  "initiatedBy": {
+    "user": {
+      "displayName": "ops-admin",
+      "userPrincipalName": "ops-admin",
+      "ipAddress": "203.0.113.18"
+    }
+  },
+  "TargetResources": [
+    {
+      "displayName": "alice-svc",
+      "type": "ServicePrincipal",
+      "modifiedProperties": [
+        {
+          "displayName": "ConsentAction.Permissions",
+          "newValue": "User.Read openid profile"
+        }
+      ]
+    }
+  ]
+}

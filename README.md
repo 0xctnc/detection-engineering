@@ -1,1 +1,53 @@
 # detection-engineering
+
+Public detection-engineering library with high-signal Sigma rules for cloud identity and AWS control-plane activity, synthetic fixtures, KQL/SPL conversions, and ATT&CK coverage.
+
+## Layout
+
+```
+rules/                  Sigma YAML rules
+tests/fixtures/         Synthetic true-positive and near-miss JSON events
+tests/test_sigma_rules.py
+scripts/convert_rules.py
+scripts/generate_coverage.py
+conversions/kql/        Microsoft Sentinel KQL
+conversions/spl/        Splunk SPL
+coverage/               Generated ATT&CK coverage JSON
+```
+
+## Validate locally
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+yamllint .
+pytest -v
+python scripts/generate_coverage.py --check
+python scripts/convert_rules.py --check
+```
+
+Regenerate derived artifacts after editing rules:
+
+```bash
+python scripts/convert_rules.py
+python scripts/generate_coverage.py
+```
+
+## ATT&CK coverage
+
+<!-- ATT&CK-COVERAGE:START -->
+| Rule | Tactics | Techniques |
+| --- | --- | --- |
+| `rules/cloud/aws_cloudtrail/aws_cloudtrail_logging_tampering.yml` | defense_evasion | t1562.008 |
+| `rules/cloud/aws_cloudtrail/aws_iam_access_key_created.yml` | persistence | t1098.001 |
+| `rules/cloud/entra_id/entra_high_priv_oauth_consent.yml` | credential_access | t1528 |
+| `rules/cloud/entra_id/entra_oauth_app_credential_added.yml` | persistence | t1098.001 |
+| `rules/cloud/entra_id/entra_password_spray_legacy_auth.yml` | credential_access, initial_access | t1078.004, t1110.003 |
+
+5 public rules; 5 techniques; 4 tactics.
+<!-- ATT&CK-COVERAGE:END -->
+
+## Notes
+
+Rules are written from public MITRE ATT&CK technique pages and vendor telemetry documentation. Fixtures use RFC 5737 documentation addresses and placeholder identities only. pySigma 1.5.1 is pinned because the current Kusto backend requires the 1.x line; the Splunk backend is pinned to the latest release that supports that line.

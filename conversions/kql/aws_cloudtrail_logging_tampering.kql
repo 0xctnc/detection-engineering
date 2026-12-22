@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where ((eventSource =~ "cloudtrail.amazonaws.com" and (eventName in~ ("StopLogging", "DeleteTrail"))) or ((eventSource =~ "cloudtrail.amazonaws.com" and eventName =~ "UpdateTrail" and 'requestParameters.isMultiRegionTrail' =~ false) or (eventSource =~ "cloudtrail.amazonaws.com" and eventName =~ "UpdateTrail" and 'requestParameters.enableLogFileValidation' =~ false) or (eventSource =~ "cloudtrail.amazonaws.com" and eventName =~ "UpdateTrail" and 'requestParameters.includeGlobalServiceEvents' =~ false))) and (not(isnotempty(errorCode)))
