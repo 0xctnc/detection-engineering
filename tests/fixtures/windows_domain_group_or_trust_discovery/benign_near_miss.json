@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-24T14:16:03.118Z",
+  "Computer": "win-wks-07.example.com",
+  "User": "EXAMPLE\\ops-admin",
+  "Image": "C:\\Windows\\System32\\net.exe",
+  "OriginalFileName": "net.exe",
+  "CommandLine": "net user alice /domain",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c account-check.bat",
+  "CurrentDirectory": "C:\\Windows\\System32\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x4a91d0"
+}

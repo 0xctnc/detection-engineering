@@ -1,8 +1,11 @@
 {
-  "rule_count": 13,
+  "rule_count": 16,
   "tactics": {
+    "collection": 1,
+    "command_and_control": 1,
     "credential_access": 3,
     "defense_evasion": 1,
+    "discovery": 1,
     "execution": 2,
     "exfiltration": 1,
     "impact": 1,
@@ -17,14 +20,18 @@
     "t1053.005": 1,
     "t1059.001": 1,
     "t1059.004": 1,
+    "t1069.002": 1,
     "t1078.004": 1,
     "t1098.001": 2,
     "t1110.003": 1,
+    "t1482": 1,
     "t1490": 1,
     "t1528": 1,
     "t1537": 1,
     "t1548.003": 1,
-    "t1562.008": 1
+    "t1560.001": 1,
+    "t1562.008": 1,
+    "t1572": 1
   },
   "rules": [
     {
@@ -118,6 +125,17 @@
       ]
     },
     {
+      "id": "0ff8ce30-2e6f-414e-bc63-577691d64dee",
+      "title": "Linux SSH Reverse Tunnel or Protocol Tunneling Utility",
+      "path": "rules/linux/process_creation/linux_ssh_reverse_tunnel_or_tunnel_utility.yml",
+      "tactics": [
+        "command_and_control"
+      ],
+      "techniques": [
+        "t1572"
+      ]
+    },
+    {
       "id": "50eb273c-43a5-4626-974d-3a3ab0f16e06",
       "title": "Suspicious Modification of sudoers or sudoers.d",
       "path": "rules/linux/process_creation/linux_sudoers_modification.yml",
@@ -159,6 +177,29 @@
       ],
       "techniques": [
         "t1053.005"
+      ]
+    },
+    {
+      "id": "d53d24fb-a2cb-4dd8-8e96-e69d334847d1",
+      "title": "Windows Archive of User Documents or Mailbox Data",
+      "path": "rules/windows/process_creation/windows_archive_user_data_collection.yml",
+      "tactics": [
+        "collection"
+      ],
+      "techniques": [
+        "t1560.001"
+      ]
+    },
+    {
+      "id": "ac20001c-c846-46e6-b16c-eec6e05a1349",
+      "title": "Windows Domain Group or Domain Trust Discovery",
+      "path": "rules/windows/process_creation/windows_domain_group_or_trust_discovery.yml",
+      "tactics": [
+        "discovery"
+      ],
+      "techniques": [
+        "t1069.002",
+        "t1482"
       ]
     },
     {

@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-24T15:31:12.554Z",
+  "Computer": "win-wks-07.example.com",
+  "User": "EXAMPLE\\ops-admin",
+  "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+  "OriginalFileName": "7z.exe",
+  "CommandLine": "7z.exe a C:\\Windows\\Temp\\logs.7z C:\\Windows\\Logs",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c collect-logs.bat",
+  "CurrentDirectory": "C:\\Windows\\Temp\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x4a91d0"
+}

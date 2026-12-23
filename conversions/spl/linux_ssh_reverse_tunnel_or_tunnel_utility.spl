@@ -1,0 +1,1 @@
+(Image="*/ssh" CommandLine IN ("* -R *", "* -R:*", "* -R0*", "* -R1*", "* -R2*", "* -R3*", "* -R4*", "* -R5*", "* -R6*", "* -R7*", "* -R8*", "* -R9*", "* -NR *", "* -fNR *", "* -N -R*")) OR Image IN ("*/ngrok", "*/chisel", "*/cloudflared", "*/frpc", "*/gost", "*/ligolo-ng", "*/iodine")
