@@ -30,7 +30,7 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Users\'
     selection_7z_documents:
         Image|endswith:
@@ -38,7 +38,7 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Documents\'
     selection_7z_desktop:
         Image|endswith:
@@ -46,7 +46,7 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Desktop\'
     selection_7z_downloads:
         Image|endswith:
@@ -54,7 +54,7 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Downloads\'
     selection_7z_mailbox:
         Image|endswith:
@@ -62,7 +62,7 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '.pst'
     selection_7z_ost:
         Image|endswith:
@@ -70,49 +70,49 @@ detection:
             - '\7za.exe'
             - '\7zr.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '.ost'
     selection_rar_users:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Users\'
     selection_rar_documents:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Documents\'
     selection_rar_desktop:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Desktop\'
     selection_rar_downloads:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '\Downloads\'
     selection_rar_mailbox:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '.pst'
     selection_rar_ost:
         Image|endswith:
             - '\rar.exe'
             - '\winrar.exe'
         CommandLine|contains|all:
-            - ' a'
+            - ' a '
             - '.ost'
     selection_makecab_users:
         Image|endswith:

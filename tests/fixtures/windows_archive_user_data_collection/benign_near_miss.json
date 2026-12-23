@@ -6,10 +6,10 @@
   "User": "EXAMPLE\\ops-admin",
   "Image": "C:\\Program Files\\7-Zip\\7z.exe",
   "OriginalFileName": "7z.exe",
-  "CommandLine": "7z.exe a C:\\Windows\\Temp\\logs.7z C:\\Windows\\Logs",
-  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
-  "ParentCommandLine": "cmd.exe /c collect-logs.bat",
-  "CurrentDirectory": "C:\\Windows\\Temp\\",
-  "IntegrityLevel": "High",
+  "CommandLine": "7z.exe x C:\\Users\\alice\\AppData\\Local\\Temp\\logs.7z -oC:\\Users\\alice\\Documents\\",
+  "ParentImage": "C:\\Windows\\explorer.exe",
+  "ParentCommandLine": "C:\\Windows\\explorer.exe",
+  "CurrentDirectory": "C:\\Users\\alice\\Documents\\",
+  "IntegrityLevel": "Medium",
   "LogonId": "0x4a91d0"
 }

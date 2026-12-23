@@ -39,13 +39,22 @@ detection:
             - 'group /dom'
             - 'groups /domain'
             - 'groups /dom'
-    selection_nltest:
+    selection_nltest_domain_trusts:
         Image|endswith: '\nltest.exe'
-        CommandLine|contains|windash:
+        CommandLine|contains:
             - '/domain_trusts'
+            - '-domain_trusts'
+    selection_nltest_trusted_domains:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
             - '/trusted_domains'
+            - '-trusted_domains'
+    selection_nltest_dclist:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
             - '/dclist'
-    condition: selection_net or selection_nltest
+            - '-dclist'
+    condition: selection_net or selection_nltest_domain_trusts or selection_nltest_trusted_domains or selection_nltest_dclist
 falsepositives:
     - >
         Domain administrators listing Domain Admins or trust relationships during
