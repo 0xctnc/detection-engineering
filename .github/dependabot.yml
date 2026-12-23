@@ -8,6 +8,14 @@ updates:
       pip:
         patterns:
           - "*"
+    ignore:
+      # Hold pySigma 2.x and the matching Splunk backend until a released
+      # Kusto backend supports pySigma 2. pySigma-backend-kusto 1.0.1
+      # declares pysigma<2.0.0.
+      - dependency-name: "pySigma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "pySigma-backend-splunk"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
