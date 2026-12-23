@@ -79,3 +79,6 @@ jobs:
 
       - name: Check generated SPL snapshot and fixtures
         run: python scripts/check_spl.py --check
+
+      - name: Check generated KQL snapshot and fixtures
+        run: python scripts/check_kql.py --check
