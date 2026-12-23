@@ -76,3 +76,6 @@ jobs:
 
       - name: Check conversion freshness
         run: python scripts/convert_rules.py --check
+
+      - name: Check generated SPL snapshot and fixtures
+        run: python scripts/check_spl.py --check

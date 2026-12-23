@@ -9,9 +9,11 @@ rules/                  Sigma YAML rules
 tests/fixtures/         Synthetic true-positive and near-miss JSON events
 tests/test_sigma_rules.py
 scripts/convert_rules.py
+scripts/check_spl.py
 scripts/generate_coverage.py
 conversions/kql/        Microsoft Sentinel KQL
 conversions/spl/        Splunk SPL
+snapshots/              Committed generated SPL snapshot
 coverage/               Generated ATT&CK coverage JSON
 ```
 
@@ -25,14 +27,18 @@ yamllint .
 pytest -v
 python scripts/generate_coverage.py --check
 python scripts/convert_rules.py --check
+python scripts/check_spl.py --check
 ```
 
 Regenerate derived artifacts after editing rules:
 
 ```bash
 python scripts/convert_rules.py
+python scripts/check_spl.py --update-snapshot
 python scripts/generate_coverage.py
 ```
+
+`scripts/check_spl.py --check` regenerates SPL with the pinned backend, compares it to `snapshots/spl-manifest.json`, and evaluates each committed query against the synthetic true-positive and near-miss fixtures. Snapshot updates are explicit and are not performed by `scripts/convert_rules.py`.
 
 ## ATT&CK coverage
 
