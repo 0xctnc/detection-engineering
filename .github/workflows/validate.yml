@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install yamllint
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+        run: python -m pip install pip==26.3.1 && python -m pip install -r requirements-dev.txt
 
       - name: Lint YAML
         run: yamllint .
@@ -66,7 +66,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+        run: python -m pip install pip==26.3.1 && python -m pip install -r requirements-dev.txt
 
       - name: Run pytest
         run: pytest -v
@@ -76,3 +76,9 @@ jobs:
 
       - name: Check conversion freshness
         run: python scripts/convert_rules.py --check
+
+      - name: Check generated SPL snapshot and fixtures
+        run: python scripts/check_spl.py --check
+
+      - name: Check generated KQL snapshot and fixtures
+        run: python scripts/check_kql.py --check

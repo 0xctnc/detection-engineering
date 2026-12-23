@@ -9,9 +9,11 @@ rules/                  Sigma YAML rules
 tests/fixtures/         Synthetic true-positive and near-miss JSON events
 tests/test_sigma_rules.py
 scripts/convert_rules.py
+scripts/check_spl.py
 scripts/generate_coverage.py
 conversions/kql/        Microsoft Sentinel KQL
 conversions/spl/        Splunk SPL
+snapshots/              Committed generated SPL snapshot
 coverage/               Generated ATT&CK coverage JSON
 ```
 
@@ -25,14 +27,18 @@ yamllint .
 pytest -v
 python scripts/generate_coverage.py --check
 python scripts/convert_rules.py --check
+python scripts/check_spl.py --check
 ```
 
 Regenerate derived artifacts after editing rules:
 
 ```bash
 python scripts/convert_rules.py
+python scripts/check_spl.py --update-snapshot
 python scripts/generate_coverage.py
 ```
+
+`scripts/check_spl.py --check` regenerates SPL with the pinned backend, compares it to `snapshots/spl-manifest.json`, and evaluates each committed query against the synthetic true-positive and near-miss fixtures. Snapshot updates are explicit and are not performed by `scripts/convert_rules.py`.
 
 ## ATT&CK coverage
 
@@ -58,4 +64,4 @@ python scripts/generate_coverage.py
 
 ## Notes
 
-Rules are written from public MITRE ATT&CK technique pages and vendor telemetry documentation. Fixtures use RFC 5737 documentation addresses and placeholder identities only. pySigma 1.5.1 is pinned because the current Kusto backend requires the 1.x line; the Splunk backend is pinned to the latest release that supports that line.
+Rules are written from public MITRE ATT&CK technique pages and vendor telemetry documentation. Fixtures use RFC 5737 documentation addresses and placeholder identities only. pySigma 1.5.1 is pinned because pySigma-backend-kusto 1.0.1 requires the 1.x line and no released Kusto backend supports pySigma 2; the Splunk backend is pinned to the latest release that supports that line. Dependabot PR #2 cannot land until a Kusto backend that declares pySigma 2 support is released.
