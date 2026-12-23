@@ -55,13 +55,16 @@ python scripts/generate_coverage.py
 | `rules/cloud/entra_id/entra_oauth_app_credential_added.yml` | persistence | t1098.001 |
 | `rules/cloud/entra_id/entra_password_spray_legacy_auth.yml` | credential_access, initial_access | t1078.004, t1110.003 |
 | `rules/linux/process_creation/linux_curl_wget_pipe_shell.yml` | execution | t1059.004 |
+| `rules/linux/process_creation/linux_ssh_reverse_tunnel_or_tunnel_utility.yml` | command_and_control | t1572 |
 | `rules/linux/process_creation/linux_sudoers_modification.yml` | privilege_escalation | t1548.003 |
 | `rules/windows/process_creation/lsass_dump_lolbin.yml` | credential_access | t1003.001 |
 | `rules/windows/process_creation/powershell_encoded_command_download_cradle.yml` | execution | t1059.001 |
 | `rules/windows/process_creation/schtasks_suspicious_task_creation.yml` | persistence | t1053.005 |
+| `rules/windows/process_creation/windows_archive_user_data_collection.yml` | collection | t1560.001 |
+| `rules/windows/process_creation/windows_domain_group_or_trust_discovery.yml` | discovery | t1069.002, t1482 |
 | `rules/windows/process_creation/windows_shadow_copy_recovery_inhibit.yml` | impact | t1490 |
 
-13 public rules; 13 techniques; 9 tactics.
+16 public rules; 17 techniques; 12 tactics.
 <!-- ATT&CK-COVERAGE:END -->
 
 ## Notes

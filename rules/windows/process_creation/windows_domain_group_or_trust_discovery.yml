@@ -1,0 +1,71 @@
+title: Windows Domain Group or Domain Trust Discovery
+id: ac20001c-c846-46e6-b16c-eec6e05a1349
+status: experimental
+description: >
+    Detects Windows process creation that enumerates privileged domain groups
+    or domain trust relationships with net.exe, net1.exe, or nltest.exe.
+    Commands such as net group "Domain Admins" /domain and nltest
+    /domain_trusts reveal which accounts hold elevated rights and which
+    forests an actor can pivot toward after an initial foothold.
+author: 0xctnc
+date: 2026-12-23
+references:
+    - https://attack.mitre.org/techniques/T1069/002/
+    - https://attack.mitre.org/techniques/T1482/
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc754051(v=ws.11)
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.discovery
+    - attack.t1069.002
+    - attack.t1482
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_net:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains:
+            - 'Domain Admins'
+            - 'Enterprise Admins'
+            - 'Schema Admins'
+            - 'group /domain'
+            - 'group /dom'
+            - 'groups /domain'
+            - 'groups /dom'
+    selection_nltest_domain_trusts:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
+            - '/domain_trusts'
+            - '-domain_trusts'
+    selection_nltest_trusted_domains:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
+            - '/trusted_domains'
+            - '-trusted_domains'
+    selection_nltest_dclist:
+        Image|endswith: '\nltest.exe'
+        CommandLine|contains:
+            - '/dclist'
+            - '-dclist'
+    condition: selection_net or selection_nltest_domain_trusts or selection_nltest_trusted_domains or selection_nltest_dclist
+falsepositives:
+    - >
+        Domain administrators listing Domain Admins or trust relationships during
+        a documented access review; confirm the parent process, jump host, and
+        change ticket before excluding the activity.
+    - >
+        Identity or endpoint management agents that inventory domain groups on a
+        schedule; allowlist the signed agent binary and service account rather
+        than suppressing net.exe or nltest.exe globally.
+    - >
+        Lab or training hosts that demonstrate Active Directory discovery; keep
+        those systems out of production alert routing instead of lowering the
+        rule severity.
+level: medium

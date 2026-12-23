@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-24T15:22:47.902Z",
+  "Computer": "win-wks-07.example.com",
+  "User": "EXAMPLE\\alice",
+  "Image": "C:\\Program Files\\7-Zip\\7z.exe",
+  "OriginalFileName": "7z.exe",
+  "CommandLine": "7z.exe a -r C:\\Users\\alice\\AppData\\Local\\Temp\\docs.7z C:\\Users\\alice\\Documents\\",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c stage.bat",
+  "CurrentDirectory": "C:\\Users\\alice\\Documents\\",
+  "IntegrityLevel": "Medium",
+  "LogonId": "0x4a91c2"
+}

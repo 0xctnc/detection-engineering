@@ -1,0 +1,15 @@
+{
+  "event_type": "process_creation",
+  "timestamp": "2026-03-24T16:12:09Z",
+  "hostname": "linux-app-05.example.com",
+  "User": "ops-admin",
+  "uid": 1000,
+  "Image": "/usr/bin/ssh",
+  "CommandLine": "/usr/bin/ssh -p 22 ops-admin@192.0.2.44",
+  "ParentImage": "/usr/sbin/sshd",
+  "ParentCommandLine": "sshd: ops-admin@pts/1",
+  "CurrentDirectory": "/home/ops-admin",
+  "tty": "pts/1",
+  "SourceIp": "198.51.100.18",
+  "DestinationIp": "192.0.2.44"
+}

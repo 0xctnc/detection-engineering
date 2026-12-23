@@ -1,0 +1,159 @@
+title: Windows Archive of User Documents or Mailbox Data
+id: d53d24fb-a2cb-4dd8-8e96-e69d334847d1
+status: experimental
+description: >
+    Detects 7-Zip, WinRAR, makecab, or diantz creating an archive whose
+    command line includes a user profile, Documents, Desktop, Downloads, or
+    Outlook mailbox path. Staging collected files into a compressed archive
+    is a common Collection step before the data is moved off the host.
+author: 0xctnc
+date: 2026-12-23
+references:
+    - https://attack.mitre.org/techniques/T1560/001/
+    - https://www.7-zip.org/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/makecab
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.collection
+    - attack.t1560.001
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_7z_users:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Users\'
+    selection_7z_documents:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Documents\'
+    selection_7z_desktop:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Desktop\'
+    selection_7z_downloads:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Downloads\'
+    selection_7z_mailbox:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '.pst'
+    selection_7z_ost:
+        Image|endswith:
+            - '\7z.exe'
+            - '\7za.exe'
+            - '\7zr.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '.ost'
+    selection_rar_users:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Users\'
+    selection_rar_documents:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Documents\'
+    selection_rar_desktop:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Desktop\'
+    selection_rar_downloads:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '\Downloads\'
+    selection_rar_mailbox:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '.pst'
+    selection_rar_ost:
+        Image|endswith:
+            - '\rar.exe'
+            - '\winrar.exe'
+        CommandLine|contains|all:
+            - ' a '
+            - '.ost'
+    selection_makecab_users:
+        Image|endswith:
+            - '\makecab.exe'
+            - '\diantz.exe'
+        CommandLine|contains: '\Users\'
+    selection_makecab_documents:
+        Image|endswith:
+            - '\makecab.exe'
+            - '\diantz.exe'
+        CommandLine|contains: '\Documents\'
+    selection_makecab_desktop:
+        Image|endswith:
+            - '\makecab.exe'
+            - '\diantz.exe'
+        CommandLine|contains: '\Desktop\'
+    selection_makecab_downloads:
+        Image|endswith:
+            - '\makecab.exe'
+            - '\diantz.exe'
+        CommandLine|contains: '\Downloads\'
+    selection_makecab_mailbox:
+        Image|endswith:
+            - '\makecab.exe'
+            - '\diantz.exe'
+        CommandLine|contains:
+            - '.pst'
+            - '.ost'
+            - '\Outlook Files\'
+    condition: 1 of selection_*
+falsepositives:
+    - >
+        Users compressing their own Documents or Desktop folders for a backup
+        or support bundle; review the parent process, archive destination, and
+        whether the same host also staged the archive for outbound transfer.
+    - >
+        Help-desk or migration tools that package a mailbox PST from a user
+        profile during an approved move; allowlist the signed tool and the
+        migration service account after confirming the destination share.
+    - >
+        Software installers that unpack with 7-Zip from a user Downloads path
+        should not match unless the command line also creates an archive with
+        the add operation.
+level: medium

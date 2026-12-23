@@ -1,0 +1,15 @@
+{
+  "event_type": "process_creation",
+  "timestamp": "2026-03-24T16:04:28Z",
+  "hostname": "linux-app-05.example.com",
+  "User": "alice",
+  "uid": 1001,
+  "Image": "/usr/bin/ssh",
+  "CommandLine": "/usr/bin/ssh -N -R 8443:192.0.2.25:443 alice@198.51.100.40",
+  "ParentImage": "/usr/bin/bash",
+  "ParentCommandLine": "/bin/bash -c tunnel.sh",
+  "CurrentDirectory": "/tmp",
+  "tty": "pts/3",
+  "SourceIp": "203.0.113.61",
+  "DestinationIp": "198.51.100.40"
+}
