@@ -46,7 +46,9 @@ python scripts/generate_coverage.py
 | Rule | Tactics | Techniques |
 | --- | --- | --- |
 | `rules/cloud/aws_cloudtrail/aws_cloudtrail_logging_tampering.yml` | defense_evasion | t1562.008 |
+| `rules/cloud/aws_cloudtrail/aws_ebs_snapshot_ami_share.yml` | exfiltration | t1537 |
 | `rules/cloud/aws_cloudtrail/aws_iam_access_key_created.yml` | persistence | t1098.001 |
+| `rules/cloud/aws_cloudtrail/aws_ssm_port_forwarding_or_instance_connect.yml` | lateral_movement | t1021.008 |
 | `rules/cloud/entra_id/entra_high_priv_oauth_consent.yml` | credential_access | t1528 |
 | `rules/cloud/entra_id/entra_oauth_app_credential_added.yml` | persistence | t1098.001 |
 | `rules/cloud/entra_id/entra_password_spray_legacy_auth.yml` | credential_access, initial_access | t1078.004, t1110.003 |
@@ -55,8 +57,9 @@ python scripts/generate_coverage.py
 | `rules/windows/process_creation/lsass_dump_lolbin.yml` | credential_access | t1003.001 |
 | `rules/windows/process_creation/powershell_encoded_command_download_cradle.yml` | execution | t1059.001 |
 | `rules/windows/process_creation/schtasks_suspicious_task_creation.yml` | persistence | t1053.005 |
+| `rules/windows/process_creation/windows_shadow_copy_recovery_inhibit.yml` | impact | t1490 |
 
-10 public rules; 10 techniques; 6 tactics.
+13 public rules; 13 techniques; 9 tactics.
 <!-- ATT&CK-COVERAGE:END -->
 
 ## Notes

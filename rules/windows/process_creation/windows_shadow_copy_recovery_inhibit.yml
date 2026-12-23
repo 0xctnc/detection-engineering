@@ -1,0 +1,73 @@
+title: Windows Shadow Copy Deletion or Recovery Feature Disable
+id: f1a9400f-eef2-46c9-931c-33772bbad771
+status: experimental
+description: >
+    Detects native Windows utilities used to delete volume shadow copies,
+    remove the backup catalog, or disable automatic recovery. These
+    commands are a common precursor to ransomware or wiping because they
+    remove restore points and boot recovery options before impact.
+author: 0xctnc
+date: 2026-12-23
+references:
+    - https://attack.mitre.org/techniques/T1490/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-delete-shadows
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-catalog
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskshadow
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bcdedit
+    - https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+    definition: >
+        Requires Windows process-creation telemetry with a full command line,
+        such as Security Event 4688 with command-line auditing or Sysmon Event ID 1.
+detection:
+    selection_vssadmin:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    selection_wbadmin:
+        Image|endswith: '\wbadmin.exe'
+        CommandLine|contains:
+            - 'delete catalog'
+            - 'delete systemstatebackup'
+    selection_diskshadow:
+        Image|endswith: '\diskshadow.exe'
+        CommandLine|contains|all:
+            - 'delete'
+            - 'shadows'
+    selection_bcdedit:
+        Image|endswith: '\bcdedit.exe'
+        CommandLine|contains:
+            - 'recoveryenabled'
+            - 'bootstatuspolicy'
+    selection_bcdedit_disable:
+        CommandLine|contains:
+            - 'recoveryenabled no'
+            - 'bootstatuspolicy ignoreallfailures'
+    condition: selection_vssadmin or selection_wmic or selection_wbadmin or selection_diskshadow or (selection_bcdedit and selection_bcdedit_disable)
+falsepositives:
+    - >
+        Backup operators deleting a single named shadow copy after a completed
+        backup job; confirm the parent process, volume, and change ticket
+        before excluding the activity.
+    - >
+        Documented disaster-recovery tests that temporarily set recoveryenabled
+        or rebuild the backup catalog; scope those events to the recovery host
+        and the maintenance window.
+    - >
+        Imaging or lab hosts that wipe shadow copies between test runs; keep
+        those systems out of production alert routing instead of lowering the
+        rule severity.
+level: critical

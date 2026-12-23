@@ -1,0 +1,15 @@
+{
+  "EventID": 1,
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "UtcTime": "2026-03-23T18:07:14.221Z",
+  "Computer": "win-fs-03.example.com",
+  "User": "EXAMPLE\\alice",
+  "Image": "C:\\Windows\\System32\\vssadmin.exe",
+  "OriginalFileName": "VSSADMIN.EXE",
+  "CommandLine": "vssadmin.exe delete shadows /for=c: /all /quiet",
+  "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+  "ParentCommandLine": "cmd.exe /c recover.bat",
+  "CurrentDirectory": "C:\\Windows\\Temp\\",
+  "IntegrityLevel": "High",
+  "LogonId": "0x3e7c21"
+}

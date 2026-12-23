@@ -1,0 +1,2 @@
+AWSCloudTrail
+| where ((eventSource =~ "ssm.amazonaws.com" and eventName =~ "StartSession" and ('requestParameters.documentName' in~ ("AWS-StartPortForwardingSession", "AWS-StartPortForwardingSessionToRemoteHost"))) or (eventSource =~ "ec2-instance-connect.amazonaws.com" and eventName =~ "SendSSHPublicKey")) and (not(isnotempty(errorCode)))

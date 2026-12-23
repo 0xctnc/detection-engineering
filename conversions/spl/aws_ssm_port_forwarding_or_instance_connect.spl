@@ -1,0 +1,1 @@
+(eventSource="ssm.amazonaws.com" eventName="StartSession" requestParameters.documentName IN ("AWS-StartPortForwardingSession", "AWS-StartPortForwardingSessionToRemoteHost")) OR (eventSource="ec2-instance-connect.amazonaws.com" eventName="SendSSHPublicKey") NOT errorCode=*

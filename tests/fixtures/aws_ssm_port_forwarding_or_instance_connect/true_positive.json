@@ -1,0 +1,31 @@
+{
+  "eventVersion": "1.09",
+  "eventTime": "2026-03-23T04:18:11Z",
+  "eventSource": "ssm.amazonaws.com",
+  "eventName": "StartSession",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "198.51.100.44",
+  "userAgent": "aws-cli/2.15.30",
+  "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLE:alice-svc",
+    "arn": "arn:aws:sts::123456789012:assumed-role/app-admin/alice-svc",
+    "accountId": "123456789012"
+  },
+  "requestParameters": {
+    "target": "i-0abcdef1234567890",
+    "documentName": "AWS-StartPortForwardingSession",
+    "parameters": {
+      "portNumber": [
+        "3389"
+      ],
+      "localPortNumber": [
+        "56789"
+      ]
+    }
+  },
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "recipientAccountId": "123456789012"
+}

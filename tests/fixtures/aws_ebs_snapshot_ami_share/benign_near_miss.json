@@ -1,0 +1,32 @@
+{
+  "eventVersion": "1.09",
+  "eventTime": "2026-03-23T05:11:52Z",
+  "eventSource": "ec2.amazonaws.com",
+  "eventName": "ModifySnapshotAttribute",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "203.0.113.71",
+  "userAgent": "aws-cli/2.15.30",
+  "userIdentity": {
+    "type": "IAMUser",
+    "userName": "ops-admin",
+    "accountId": "123456789012",
+    "arn": "arn:aws:iam::123456789012:user/ops-admin"
+  },
+  "requestParameters": {
+    "snapshotId": "snap-0abcdef1234567890",
+    "attributeType": "createVolumePermission",
+    "createVolumePermission": {
+      "remove": {
+        "items": [
+          {
+            "userId": "111122223333"
+          }
+        ]
+      }
+    }
+  },
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "recipientAccountId": "123456789012"
+}

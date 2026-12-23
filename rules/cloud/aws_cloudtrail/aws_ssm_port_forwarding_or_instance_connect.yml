@@ -1,0 +1,43 @@
+title: AWS SSM Port Forwarding Session or EC2 Instance Connect Key Push
+id: eb703ba7-910a-468c-a725-c1c3f5de5545
+status: experimental
+description: >
+    Detects successful AWS Systems Manager StartSession calls that use a
+    port-forwarding session document, and successful EC2 Instance Connect
+    SendSSHPublicKey calls that push a short-lived SSH key to an instance.
+    Both APIs open a direct path onto cloud virtual machines and are a
+    common lateral-movement method after cloud credentials are stolen.
+author: 0xctnc
+date: 2026-12-23
+references:
+    - https://attack.mitre.org/techniques/T1021/008/
+    - https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_StartSession.html
+    - https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html
+    - https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-auditing.html
+    - https://docs.aws.amazon.com/ec2-instance-connect/latest/APIReference/API_SendSSHPublicKey.html
+    - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+tags:
+    - attack.lateral_movement
+    - attack.t1021.008
+logsource:
+    product: aws
+    service: cloudtrail
+    definition: Requires AWS CloudTrail management events for Systems Manager and EC2 Instance Connect APIs.
+detection:
+    selection_ssm_port_forward:
+        eventSource: ssm.amazonaws.com
+        eventName: StartSession
+        requestParameters.documentName:
+            - AWS-StartPortForwardingSession
+            - AWS-StartPortForwardingSessionToRemoteHost
+    selection_instance_connect:
+        eventSource: ec2-instance-connect.amazonaws.com
+        eventName: SendSSHPublicKey
+    filter_failed:
+        errorCode|exists: true
+    condition: 1 of selection_* and not filter_failed
+falsepositives:
+    - Administrators using Session Manager port forwarding to reach RDP, SSH, or a database during approved maintenance
+    - Break-glass EC2 Instance Connect access from a documented jump workflow
+level: high
