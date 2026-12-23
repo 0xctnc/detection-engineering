@@ -55,4 +55,4 @@ python scripts/generate_coverage.py
 
 ## Notes
 
-Rules are written from public MITRE ATT&CK technique pages and vendor telemetry documentation. Fixtures use RFC 5737 documentation addresses and placeholder identities only. pySigma 1.5.1 is pinned because the current Kusto backend requires the 1.x line; the Splunk backend is pinned to the latest release that supports that line.
+Rules are written from public MITRE ATT&CK technique pages and vendor telemetry documentation. Fixtures use RFC 5737 documentation addresses and placeholder identities only. pySigma 1.5.1 is pinned because pySigma-backend-kusto 1.0.1 requires the 1.x line and no released Kusto backend supports pySigma 2; the Splunk backend is pinned to the latest release that supports that line. Dependabot PR #2 cannot land until a Kusto backend that declares pySigma 2 support is released.
