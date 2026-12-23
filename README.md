@@ -1,5 +1,7 @@
 # detection-engineering
 
+[![Validate](https://github.com/0xctnc/detection-engineering/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/0xctnc/detection-engineering/actions/workflows/validate.yml)
+
 Public detection-engineering library with high-signal Sigma rules for cloud identity, AWS control-plane activity, and Windows and Linux endpoint telemetry, synthetic fixtures, KQL/SPL conversions, and ATT&CK coverage.
 
 ## Layout
