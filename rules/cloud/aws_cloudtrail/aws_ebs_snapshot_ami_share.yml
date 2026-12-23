@@ -1,0 +1,49 @@
+title: AWS EBS Snapshot or AMI Shared with Another Account or Made Public
+id: 54973a30-3ca5-435b-bf74-f1c7d76dfe8e
+status: experimental
+description: >
+    Detects successful EC2 ModifySnapshotAttribute or ModifyImageAttribute
+    calls that add create-volume or launch permission for another AWS
+    account, or that set the permission group to all. Sharing a snapshot
+    or AMI copies disk data into an account the actor controls without
+    transferring files over an external network path.
+author: 0xctnc
+date: 2026-12-23
+references:
+    - https://attack.mitre.org/techniques/T1537/
+    - https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySnapshotAttribute.html
+    - https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyImageAttribute.html
+    - https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html
+    - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-explicit.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+tags:
+    - attack.exfiltration
+    - attack.t1537
+logsource:
+    product: aws
+    service: cloudtrail
+    definition: Requires AWS CloudTrail management events for EC2 snapshot and AMI permission APIs.
+detection:
+    selection_snapshot_account:
+        eventSource: ec2.amazonaws.com
+        eventName: ModifySnapshotAttribute
+        requestParameters.createVolumePermission.add.items.userId|exists: true
+    selection_snapshot_public:
+        eventSource: ec2.amazonaws.com
+        eventName: ModifySnapshotAttribute
+        requestParameters.createVolumePermission.add.items.group: all
+    selection_ami_account:
+        eventSource: ec2.amazonaws.com
+        eventName: ModifyImageAttribute
+        requestParameters.launchPermission.add.items.userId|exists: true
+    selection_ami_public:
+        eventSource: ec2.amazonaws.com
+        eventName: ModifyImageAttribute
+        requestParameters.launchPermission.add.items.group: all
+    filter_failed:
+        errorCode|exists: true
+    condition: 1 of selection_* and not filter_failed
+falsepositives:
+    - Approved snapshot or AMI sharing with a partner, backup, or disaster-recovery account
+    - Image pipelines that publish a golden AMI to a known organizational account list
+level: high

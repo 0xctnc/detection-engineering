@@ -1,22 +1,28 @@
 {
-  "rule_count": 10,
+  "rule_count": 13,
   "tactics": {
     "credential_access": 3,
     "defense_evasion": 1,
     "execution": 2,
+    "exfiltration": 1,
+    "impact": 1,
     "initial_access": 1,
+    "lateral_movement": 1,
     "persistence": 3,
     "privilege_escalation": 1
   },
   "techniques": {
     "t1003.001": 1,
+    "t1021.008": 1,
     "t1053.005": 1,
     "t1059.001": 1,
     "t1059.004": 1,
     "t1078.004": 1,
     "t1098.001": 2,
     "t1110.003": 1,
+    "t1490": 1,
     "t1528": 1,
+    "t1537": 1,
     "t1548.003": 1,
     "t1562.008": 1
   },
@@ -33,6 +39,17 @@
       ]
     },
     {
+      "id": "54973a30-3ca5-435b-bf74-f1c7d76dfe8e",
+      "title": "AWS EBS Snapshot or AMI Shared with Another Account or Made Public",
+      "path": "rules/cloud/aws_cloudtrail/aws_ebs_snapshot_ami_share.yml",
+      "tactics": [
+        "exfiltration"
+      ],
+      "techniques": [
+        "t1537"
+      ]
+    },
+    {
       "id": "d4f0b8c2-6e15-4a79-b3d8-1c7e9a2f5b06",
       "title": "AWS IAM Access Key Created for Another User or Unexpected Principal",
       "path": "rules/cloud/aws_cloudtrail/aws_iam_access_key_created.yml",
@@ -41,6 +58,17 @@
       ],
       "techniques": [
         "t1098.001"
+      ]
+    },
+    {
+      "id": "eb703ba7-910a-468c-a725-c1c3f5de5545",
+      "title": "AWS SSM Port Forwarding Session or EC2 Instance Connect Key Push",
+      "path": "rules/cloud/aws_cloudtrail/aws_ssm_port_forwarding_or_instance_connect.yml",
+      "tactics": [
+        "lateral_movement"
+      ],
+      "techniques": [
+        "t1021.008"
       ]
     },
     {
@@ -131,6 +159,17 @@
       ],
       "techniques": [
         "t1053.005"
+      ]
+    },
+    {
+      "id": "f1a9400f-eef2-46c9-931c-33772bbad771",
+      "title": "Windows Shadow Copy Deletion or Recovery Feature Disable",
+      "path": "rules/windows/process_creation/windows_shadow_copy_recovery_inhibit.yml",
+      "tactics": [
+        "impact"
+      ],
+      "techniques": [
+        "t1490"
       ]
     }
   ]
